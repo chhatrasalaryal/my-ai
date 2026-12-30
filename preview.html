@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src data: blob:; font-src data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net">
+<script>
+addEventListener('message',function f(e){if(e.source!==parent||typeof e.data!=='string')return;removeEventListener('message',f);document.open();document.write(e.data);document.close()});
+parent.postMessage('ready','*');
+</script>

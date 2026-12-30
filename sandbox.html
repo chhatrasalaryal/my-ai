@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:">
+<script>
+addEventListener('message',e=>{
+  if(e.source!==parent)return;
+  const src=`const out=[];const fmt=v=>typeof v==='string'?v:(()=>{try{return JSON.stringify(v)}catch{return String(v)}})();
+console.log=console.info=console.warn=console.error=(...a)=>out.push(a.map(fmt).join(' '));
+onmessage=async m=>{try{const F=Object.getPrototypeOf(async function(){}).constructor;const r=await new F(m.data)();if(r!==undefined)out.push(fmt(r));postMessage({ok:true,out:out.join('\\n')})}catch(x){postMessage({ok:false,out:out.concat(String(x)).join('\\n')})}}`;
+  const w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+  const done=d=>{clearTimeout(t);w.terminate();parent.postMessage(d,'*')};
+  const t=setTimeout(()=>done({ok:false,out:'Stopped after 8 seconds'}),8000);
+  w.onmessage=m=>done(m.data);w.onerror=x=>done({ok:false,out:x.message||'Could not run'});
+  w.postMessage(e.data);
+});
+parent.postMessage('ready','*');
+</script>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://generativelanguage.googleapis.com https://openrouter.ai https://api.groq.com https://en.wikipedia.org https://r.jina.ai; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e5a50">
+<title>My AI</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="side" aria-label="Chats">
+  <div class="brand"><img src="icon.svg" alt="" width="28" height="28"><strong class="ainame">My AI</strong></div>
+  <button id="newChat" class="primary">New chat</button>
+  <input id="find" type="search" placeholder="Search chats" aria-label="Search chats">
+  <nav id="chatList"></nav>
+  <button id="openSettings" class="quiet">Settings and keys</button>
+</aside>
+<div id="scrim"></div>
+<main>
+  <header>
+    <button id="menu" class="icon" aria-label="Open chats">☰</button>
+    <select id="model" aria-label="Model"></select>
+    <button id="exportChat" class="quiet" title="Save this chat as a Markdown file">Export</button>
+  </header>
+  <section id="log" aria-live="polite"></section>
+  <form id="composer">
+    <div id="files"></div>
+    <textarea id="box" rows="1" placeholder="Ask anything" aria-label="Message"></textarea>
+    <div class="bar">
+      <button type="button" id="attach" class="chip">Attach</button>
+      <button type="button" id="web" class="chip" aria-pressed="true">Web</button>
+      <button type="button" id="think" class="chip" aria-pressed="false">Think harder</button>
+      <button type="button" id="mic" class="chip">Speak</button>
+      <span class="grow"></span>
+      <button id="send" class="primary">Send</button>
+    </div>
+    <input id="picker" type="file" multiple hidden>
+  </form>
+</main>
+<dialog id="settings">
+  <form method="dialog" id="setForm">
+    <h2>Settings</h2>
+    <p class="note">Add at least one free key. Keys stay in this browser and are sent only to the company that issued them.</p>
+    <label>Google Gemini key <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get one free</a>
+      <input id="kGemini" type="password" autocomplete="off" spellcheck="false"></label>
+    <label>OpenRouter key <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">Get one free</a>
+      <input id="kOpenrouter" type="password" autocomplete="off" spellcheck="false"></label>
+    <label>Groq key <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Get one free</a>
+      <input id="kGroq" type="password" autocomplete="off" spellcheck="false"></label>
+    <p class="note" id="keyStatus" role="status"></p>
+    <p class="note warn">Google uses free-plan chats to improve its products, and some free OpenRouter models do too. Keep confidential work data, bank papers and ID numbers out of this app.</p>
+    <label>Name of your AI <input id="aiName" maxlength="30"></label>
+    <label>How it should behave <textarea id="style" rows="3" placeholder="Example: be brief, use rupees, explain with examples"></textarea></label>
+    <label>What it remembers about you, one fact per line <textarea id="memory" rows="5"></textarea></label>
+    <label>Voice language <select id="lang"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option><option value="en-US">English (US)</option></select></label>
+    <label class="check"><input type="checkbox" id="speak"> Read answers aloud</label>
+    <div class="row">
+      <button type="button" id="backup" class="quiet">Download backup</button>
+      <button type="button" id="restore" class="quiet">Restore backup</button>
+      <input id="restoreFile" type="file" accept=".json" hidden>
+    </div>
+    <div class="row end"><button value="cancel" class="quiet" formnovalidate>Cancel</button><button type="button" id="saveSet" class="primary">Save</button></div>
+  </form>
+</dialog>
+<dialog id="preview"><div class="row"><strong>Preview</strong><span class="grow"></span><button id="closePreview" class="quiet">Close</button></div><div id="frameHost"></div></dialog>
+<script src="vendor/marked.umd.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
